@@ -1,0 +1,219 @@
+:root {
+  --bg: #070b1a;
+  --bg-soft: #121b35;
+  --card: rgba(17, 25, 48, 0.75);
+  --text: #e9edff;
+  --muted: #adc0ff;
+  --accent: #6ce6ff;
+  --accent-2: #8b7dff;
+  --ok: #69f0ae;
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top right, #203161, var(--bg) 52%);
+}
+
+.background-glow {
+  position: fixed;
+  inset: -10%;
+  pointer-events: none;
+  background: radial-gradient(circle at 20% 20%, rgba(108, 230, 255, 0.2), transparent 35%),
+    radial-gradient(circle at 80% 40%, rgba(139, 125, 255, 0.24), transparent 28%);
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 92vw);
+  margin: 2rem auto 3rem;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+}
+
+.badge {
+  margin: 0 0 0.4rem;
+  display: inline-flex;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(108, 230, 255, 0.15);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.subtitle {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+}
+
+.countdown {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(80px, 1fr));
+  gap: 0.75rem;
+}
+
+.countdown div {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.countdown span {
+  display: block;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 800;
+}
+
+.countdown small {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+}
+
+p {
+  color: var(--muted);
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  padding: 0.6rem;
+}
+
+input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--ok);
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+input,
+textarea,
+button {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+}
+
+input,
+textarea {
+  padding: 0.6rem 0.65rem;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button {
+  margin-top: 0.25rem;
+  padding: 0.72rem;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #060a1a;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.04);
+}
+
+.result {
+  margin-top: 0.75rem;
+  padding: 0.8rem;
+  border-radius: 12px;
+  background: rgba(105, 240, 174, 0.1);
+  border: 1px solid rgba(105, 240, 174, 0.3);
+  color: #d4ffe7;
+  font-weight: 600;
+}
+
+progress {
+  width: 100%;
+  height: 0.8rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(120deg, var(--ok), var(--accent));
+}
+
+small {
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .countdown {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
